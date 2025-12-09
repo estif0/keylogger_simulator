@@ -61,17 +61,16 @@ class CleanScanner:
             if not os.path.exists(scan_path):
                 continue
 
-            # List files in the folder (non-recursive)
+            # List files in the folder and subfolders (recursive)
             try:
-                for item in os.listdir(scan_path):
-                    # Skip folders
-                    if item in SKIP_FOLDERS:
-                        continue
+                for root, dirs, files in os.walk(scan_path):
+                    # Skip unwanted folders
+                    dirs[:] = [d for d in dirs if d not in SKIP_FOLDERS]
 
-                    full_path = os.path.join(scan_path, item)
-                    if os.path.isfile(full_path):
+                    for filename in files:
+                        full_path = os.path.join(root, filename)
                         self.scan_stats["files_scanned"] += 1
-                        self._analyze_file(full_path, item)
+                        self._analyze_file(full_path, filename)
 
             except Exception as e:
                 print(f"[ERROR] Could not scan {scan_path}: {e}")
