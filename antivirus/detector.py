@@ -17,7 +17,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCAN_PATHS = [PROJECT_ROOT]  # Only the main folder, not subfolders
 
 # Skip these folders completely
-SKIP_FOLDERS = ["venv", ".git", "__pycache__", ".vscode"]
+SKIP_FOLDERS = ["venv", ".git", "__pycache__", ".vscode", ".idea", "node_modules"]
 
 # Known signatures of our demo malware
 KNOWN_THREATS = {
