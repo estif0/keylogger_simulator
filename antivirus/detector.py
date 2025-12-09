@@ -13,8 +13,8 @@ from pathlib import Path
 # CONFIGURATION
 # ============================================
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Only scan specific folders, not recursively
-SCAN_PATHS = [PROJECT_ROOT]  # Only the main folder, not subfolders
+# Scan specified paths recursively (uses os.walk)
+SCAN_PATHS = [PROJECT_ROOT]  # the main folder and subfolders
 
 # Skip these folders completely
 SKIP_FOLDERS = ["venv", ".git", "__pycache__", ".vscode", ".idea", "node_modules"]
